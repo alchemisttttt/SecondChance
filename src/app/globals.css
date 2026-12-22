@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #173b2d;
+  --color-forest-light: #245743;
+  --color-leaf: #2d7a53;
+  --color-leaf-hover: #246444;
+  --color-moss: #4d9a6d;
+  --color-mint: #dff1e4;
+  --color-mint-soft: #eef8f1;
+  --color-cream: #f7faf7;
+  --color-sand: #f4efe6;
+  --color-bark: #5c4b3b;
+  --color-amber-soft: #fef6e4;
+  --color-amber-border: #f3d28c;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #f5b7b1;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(77, 154, 109, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(45, 122, 83, 0.07) 0%, transparent 45%);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes leafBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
+
+.animate-gentle-pulse {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+.animate-leaf-bounce {
+  animation: leafBounce 1.8s ease-in-out infinite;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
