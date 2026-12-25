@@ -15,6 +15,7 @@ import {
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { LoadingLeaf } from "@/components/LoadingLeaf";
 import { SafetyAlert } from "@/components/SafetyAlert";
+import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import type {
   ChatMessage,
   ChatResponse,
@@ -92,7 +93,7 @@ export function GuideView({
     setChatLoading(true);
 
     try {
-      const res = await fetch("/api/chat", {
+      const res = await fetchWithTimeout("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

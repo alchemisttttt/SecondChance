@@ -8,6 +8,7 @@ import { GuideView } from "@/components/GuideView";
 import { HomeView } from "@/components/HomeView";
 import { IdentifyView } from "@/components/IdentifyView";
 import { NewLifeView } from "@/components/NewLifeView";
+import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
 import type { PreparedImage } from "@/lib/image";
 import type {
   ConfirmedObject,
@@ -63,7 +64,7 @@ export default function Page() {
     setIdentifyLoading(true);
     setIdentifyError(null);
     try {
-      const res = await fetch("/api/identify", {
+      const res = await fetchWithTimeout("/api/identify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -99,7 +100,7 @@ export default function Page() {
     setIdeasLoading(true);
     setIdeasError(null);
     try {
-      const res = await fetch("/api/ideas", {
+      const res = await fetchWithTimeout("/api/ideas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -137,7 +138,7 @@ export default function Page() {
     setGuideLoading(true);
     setGuideError(null);
     try {
-      const res = await fetch("/api/steps", {
+      const res = await fetchWithTimeout("/api/steps", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -176,7 +177,7 @@ export default function Page() {
     setDisposeLoading(true);
     setDisposeError(null);
     try {
-      const res = await fetch("/api/dispose", {
+      const res = await fetchWithTimeout("/api/dispose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
