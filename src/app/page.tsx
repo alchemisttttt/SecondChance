@@ -78,7 +78,7 @@ export default function Page() {
       if (!res.ok) {
         throw new Error(
           data?.error ||
-            "We couldn't identify that photo right now. Please try again."
+            `We couldn't identify that photo right now (HTTP ${res.status}). Please try again.`
         );
       }
       setIdentifyResult(data as IdentifyResponse);

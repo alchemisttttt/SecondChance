@@ -12,6 +12,7 @@ import {
 import { IdentifyResponseSchema } from "@/lib/schemas";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const RequestSchema = z.object({
   imageBase64: z.string().min(100, "Image data is required.").max(12_000_000, "Image is too large."),

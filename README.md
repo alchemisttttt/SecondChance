@@ -31,8 +31,8 @@ Show it a photo (or tap **Try a sample object**), confirm what it is, choose whe
    Open `.env.local` and add your keys:
    ```env
    GEMINI_API_KEY=your_gemini_api_key
-   GEMINI_MODEL=gemini-3.8-flash
-   GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+   GEMINI_MODEL=gemini-3.5-flash-lite
+   GEMINI_FALLBACK_MODEL=gemini-3.8-flash
    PIXABAY_API_KEY=your_pixabay_api_key
    ```
 

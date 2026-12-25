@@ -42,11 +42,11 @@ export class InvalidAiResponseError extends Error {
 }
 
 export function getPrimaryModel(): string {
-  return process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+  return process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 }
 
 export function getFallbackModel(): string {
-  return process.env.GEMINI_FALLBACK_MODEL?.trim() || "gemini-3.5-flash-lite";
+  return process.env.GEMINI_FALLBACK_MODEL?.trim() || "gemini-3.8-flash";
 }
 
 function getClient(timeoutMs: number): GoogleGenAI {
@@ -297,7 +297,7 @@ export function formatGeminiErrorResponse(error: unknown): {
   return {
     status: 500,
     message:
-      "Something went wrong talking to Gemini. Please try again in a moment.",
+      "The AI service returned an unexpected error. Please try again in a moment.",
     code: "AI_ERROR",
   };
 }

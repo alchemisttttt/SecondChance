@@ -8,6 +8,7 @@ import { detectRestrictedHazard } from "@/lib/safety";
 import { StepsResponseSchema } from "@/lib/schemas";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const RequestSchema = z.object({
   objectName: z.string().min(1).max(200),
